@@ -14,19 +14,21 @@ jobs:
           set -euo pipefail
           mkdir -p parts
           i=0
-          for id in 1NlW7ES7PNfAy_EJkCvjEL3KM87ubZ6Bg 1ZpsA-tQWRBPhRjO8njZgf_yOrNK5T43q 1c56cLQZ35zoG-e7ghlHRe31ArCejmTPB 1R-gxUm4weomh7eUxsCC-Cmilh2hcfLk5 1Szhme8FEaWvOrLgAkLOccss7ikWoRlBR; do
+          for id in 14O2bSKZAXp0RJ6a131O_nXX9-vPA-C3J 1EaU5cSp_jJ32LyqqaX1p7YfNDAqMftBM 1uFmlrsVjyAgkdZtA_hLujK0jiZ489XiJ 1XP9IQITC22pHVj95AGXTLG09MCRONgke 1jdGJ1pUiHkRcRKE6InACD4KI4RThVLci; do
             curl -sSL --retry 3 "https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t" -o parts/p${i}
             i=$((i+1))
           done
-          cat parts/p0 parts/p1 parts/p2 parts/p3 parts/p4 > ElShafey-Library-Setup-2.4.38.exe
-          SIZE=$(stat -c%s ElShafey-Library-Setup-2.4.38.exe)
-          MD5=$(md5sum ElShafey-Library-Setup-2.4.38.exe | cut -d' ' -f1)
+          cat parts/p0 parts/p1 parts/p2 parts/p3 parts/p4 > ElShafey-Library-Setup-2.4.39.exe
+          SIZE=$(stat -c%s ElShafey-Library-Setup-2.4.39.exe)
+          MD5=$(md5sum ElShafey-Library-Setup-2.4.39.exe | cut -d' ' -f1)
           echo "size=$SIZE md5=$MD5"
-          test "$SIZE" = "111148356"
-          test "$MD5" = "3d1aa19fb6101197e3d0f27cd17e282d"
+          test "$SIZE" = "111148522"
+          test "$MD5" = "b4bce996be90835ca2068506b8812164"
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v2.4.38 --yes || true
-          gh release create v2.4.38 ElShafey-Library-Setup-2.4.38.exe --title "2.4.38" --notes "ElShafey Library 2.4.38"
+          gh release delete v2.4.39 --yes || true
+          gh release create v2.4.39 ElShafey-Library-Setup-2.4.39.exe --title "2.4.39" --notes "ElShafey Library 2.4.39
+          md5: b4bce996be90835ca2068506b8812164
+          size: 111148522"
