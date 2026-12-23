@@ -1,0 +1,32 @@
+name: publish-release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download and assemble
+        run: |
+          set -euo pipefail
+          mkdir -p parts
+          i=0
+          for id in 1NlW7ES7PNfAy_EJkCvjEL3KM87ubZ6Bg 1ZpsA-tQWRBPhRjO8njZgf_yOrNK5T43q 1c56cLQZ35zoG-e7ghlHRe31ArCejmTPB 1R-gxUm4weomh7eUxsCC-Cmilh2hcfLk5 1Szhme8FEaWvOrLgAkLOccss7ikWoRlBR; do
+            curl -sSL --retry 3 "https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t" -o parts/p${i}
+            i=$((i+1))
+          done
+          cat parts/p0 parts/p1 parts/p2 parts/p3 parts/p4 > ElShafey-Library-Setup-2.4.38.exe
+          SIZE=$(stat -c%s ElShafey-Library-Setup-2.4.38.exe)
+          MD5=$(md5sum ElShafey-Library-Setup-2.4.38.exe | cut -d' ' -f1)
+          echo "size=$SIZE md5=$MD5"
+          test "$SIZE" = "111148356"
+          test "$MD5" = "3d1aa19fb6101197e3d0f27cd17e282d"
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete v2.4.38 --yes || true
+          gh release create v2.4.38 ElShafey-Library-Setup-2.4.38.exe --title "2.4.38" --notes "ElShafey Library 2.4.38"
